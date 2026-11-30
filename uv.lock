@@ -228,7 +228,7 @@ wheels = [
 [[package]]
 name = "claims-harness"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "anthropic" },
     { name = "langgraph" },
