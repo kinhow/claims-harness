@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/block_unsafe.py" }]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/block_unsafe.py" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "uv run ruff check . -q && uv run pytest -q || (echo 'Lint or tests failing. Fix before stopping.' >&2; exit 2)" }]
+      }
+    ]
+  }
+}
